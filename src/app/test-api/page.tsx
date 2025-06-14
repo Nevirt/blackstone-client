@@ -46,8 +46,11 @@ export default function TestApiPage() {
       });
       
       setResult(`✅ Axios SUCCESS: ${JSON.stringify(response.data, null, 2)}`);
-    } catch (error: any) {
-      setResult(`❌ Axios ERROR: ${error.message}\nCode: ${error.code}\nResponse: ${error.response?.status}`);
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorCode = (error as { code?: string }).code || 'Unknown';
+      const responseStatus = (error as { response?: { status?: number } }).response?.status || 'Unknown';
+      setResult(`❌ Axios ERROR: ${errorMessage}\nCode: ${errorCode}\nResponse: ${responseStatus}`);
     }
     
     setLoading(false);

@@ -24,25 +24,25 @@ class ApiService {
 
     // Request interceptor
     this.api.interceptors.request.use(
-      (config: any) => {
+      (config) => {
         // Add auth token if available
         const token = localStorage.getItem('authToken');
-        if (token) {
+        if (token && config.headers) {
           config.headers.Authorization = `Bearer ${token}`;
         }
         return config;
       },
-      (error: any) => {
+      (error) => {
         return Promise.reject(error);
       }
     );
 
     // Response interceptor
     this.api.interceptors.response.use(
-      (response: any) => {
+      (response) => {
         return response;
       },
-      (error: any) => {
+      (error) => {
         if (error.response?.status === 401) {
           // Handle unauthorized access
           localStorage.removeItem('authToken');

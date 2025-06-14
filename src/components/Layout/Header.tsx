@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   AppBar,
   Toolbar,
@@ -9,15 +9,12 @@ import {
   IconButton,
   Menu,
   MenuItem,
-  useMediaQuery,
-  useTheme,
   Drawer,
   Divider,
 } from '@mui/material';
 import {
   Menu as MenuIcon,
   ExpandMore,
-  Close,
   Instagram,
   WhatsApp,
   Email,
@@ -25,8 +22,6 @@ import {
 
 
 const Header: React.FC = () => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [categoriesAnchor, setCategoriesAnchor] = useState<null | HTMLElement>(null);
